@@ -42,3 +42,15 @@ BC / ACT / PPO / IQL / DT 统一实现与评估，提供世界模型样本效率
 ---
 
 > 所有项目聚焦算法层验证，不涉及底层机器人控制或实机部署。
+
+
+## 本地预览
+
+依赖：Python >= 3.9，仅标准库（见 `requirements.txt` / `environment.yml`）。
+
+```bash
+python demo.py --dry-run      # 打印预览地址
+python demo.py --port 8080    # 启动本地预览
+```
+
+监听地址、端口与站点目录在 `configs/default.yaml` 中配置，说明见 `configs/README.md`。

@@ -1,0 +1,10 @@
+# embodied-portfolio 对应的 conda 环境
+# 静态站点只需要 Python 标准库（http.server），不安装任何第三方包。
+# 创建：conda env create -f environment.yml
+# 激活：conda activate portfolio
+name: portfolio
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12.16

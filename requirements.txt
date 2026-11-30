@@ -1,0 +1,8 @@
+# embodied-portfolio —— 静态作品集站点，无第三方 Python 运行依赖
+# 页面由原生 HTML/CSS/JS 构成，本地预览与构建均使用 Python 标准库。
+#
+# 预览： python demo.py --port 8000
+# 环境： Python >= 3.9（任意 conda 环境均可，无需额外安装包）
+#
+# 本文件保留为空依赖清单，是为了让四仓的依赖入口保持一致；
+# 若未来加入静态站点生成器，请在此逐项锁定版本，并在 environment.yml 同步。
