@@ -10,6 +10,7 @@
 
 退出：Ctrl+C。
 """
+
 from __future__ import annotations
 
 import argparse
@@ -69,10 +70,14 @@ def load(path: str) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--config", default="configs/default.yaml",
-                    help="YAML 配置路径（相对仓库根或绝对路径）")
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "--config",
+        default="configs/default.yaml",
+        help="YAML 配置路径（相对仓库根或绝对路径）",
+    )
     ap.add_argument("--host", default=None, help="覆盖 demo.host")
     ap.add_argument("--port", type=int, default=None, help="覆盖 demo.port")
     ap.add_argument("--dry-run", action="store_true", help="只打印预览地址，不启动服务")
@@ -98,8 +103,9 @@ def main() -> int:
         return 0
 
     os.chdir(str(site_dir))
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler,
-                                directory=str(site_dir))
+    handler = functools.partial(
+        http.server.SimpleHTTPRequestHandler, directory=str(site_dir)
+    )
     with http.server.ThreadingHTTPServer((host, port), handler) as httpd:
         try:
             httpd.serve_forever()
