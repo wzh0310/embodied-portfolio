@@ -19,6 +19,7 @@ lang: zh-CN
 # 站点导航（供主题文章页使用；主页使用自包含 nav）
 header_pages:
   - index.html
+  - blog/index.html
 
 exclude:
   - configs/

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="具身智能作品集：世界模型、视觉-语言-动作模型（VLA）与策略学习的算法层验证。">
+  <meta name="description" content="wzh0310 的具身智能作品集：机器人方向硕士、强化学习背景，围绕桌面操作构建从仿真环境、策略学习到世界模型与 VLA 的算法验证闭环。">
   <title>具身智能作品集 · wzh0310</title>
   <style>
     :root {
@@ -16,6 +16,7 @@
       --accent: #0969da;
       --accent-soft: #ddf4ff;
       --warm: #cf222e;
+      --green: #1a7f37;
       --shadow: 0 1px 3px rgba(31,35,40,.08), 0 8px 24px rgba(31,35,40,.06);
     }
     * { box-sizing: border-box; }
@@ -44,19 +45,24 @@
       height: 60px;
     }
     .brand { font-weight: 700; font-size: 16px; color: var(--ink); }
-    .nav-links { display: flex; gap: 22px; font-size: 14px; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+    .hero { padding: 68px 0 52px; border-bottom: 1px solid var(--line); }
     .eyebrow {
       display: inline-block; font-size: 13px; letter-spacing: .06em;
       color: var(--accent); background: var(--accent-soft);
       padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
     }
-    .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; margin: 0 0 16px; }
-    .hero .role { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); margin: 0 0 8px; }
-    .hero .intro { max-width: 760px; font-size: 16px; color: var(--muted); margin: 0 0 26px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; margin: 0 0 14px; }
+    .hero .role { font-size: clamp(16px, 2.3vw, 20px); color: var(--ink); font-weight: 600; margin: 0 0 8px; }
+    .hero .intro { max-width: 790px; font-size: 16px; color: var(--muted); margin: 0 0 26px; }
+    .identity { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .identity span {
+      font-size: 13px; color: var(--muted); background: var(--soft);
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+    }
     .cta { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-block; padding: 9px 18px; border-radius: 8px;
@@ -70,14 +76,17 @@
     section h2 { font-size: 26px; margin: 0 0 8px; }
     .lead { color: var(--muted); margin: 0 0 26px; }
 
-    .skill-group { margin-bottom: 22px; }
-    .skill-group h3 { font-size: 14px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      background: var(--soft); border: 1px solid var(--line);
-      border-radius: 8px; padding: 7px 13px; font-size: 14px;
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 880px) { .skill-grid { grid-template-columns: 1fr; } }
+    .skill-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+      background: var(--soft);
     }
-    .chip b { color: var(--ink); font-weight: 600; }
+    .skill-card h3 { font-size: 16px; margin: 0 0 14px; }
+    .skill-card .kind { font-size: 12px; color: var(--accent); font-weight: 600; margin-left: 8px; }
+    .skill-line { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+    .skill-line:last-child { margin-bottom: 0; }
+    .skill-line b { color: var(--ink); }
 
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
@@ -87,7 +96,23 @@
       box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease;
     }
     .card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(31,35,40,.12), 0 16px 32px rgba(31,35,40,.08); text-decoration: none; }
-    .cover { width: 100%; height: 172px; object-fit: cover; object-position: top center; background: var(--soft); display: block; border-bottom: 1px solid var(--line); }
+    .cover-wrap { position: relative; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); }
+    .cover {
+      width: 100%; height: 196px; object-fit: cover; display: block;
+      transition: transform .3s ease;
+    }
+    .card:hover .cover { transform: scale(1.035); }
+    .cover-badge {
+      position: absolute; left: 12px; top: 12px;
+      background: rgba(255,255,255,.94); color: var(--accent);
+      border: 1px solid var(--line); border-radius: 999px;
+      font-size: 12px; font-weight: 700; padding: 3px 10px;
+    }
+    .cover-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, rgba(31,35,40,.72));
+      color: #fff; font-size: 12px; padding: 20px 14px 8px;
+    }
     .card-body { padding: 20px; }
     .card-tag { font-size: 12px; color: var(--accent); font-weight: 600; }
     .card h3 { font-size: 18px; margin: 6px 0 8px; }
@@ -96,6 +121,25 @@
     .card li { margin-bottom: 6px; }
     .metric { color: var(--warm); font-weight: 600; }
     .card .more { font-size: 14px; font-weight: 600; color: var(--accent); }
+
+    .post {
+      display: block; color: var(--ink); border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); border-radius: 10px;
+      padding: 22px 24px; background: var(--soft); box-shadow: var(--shadow);
+    }
+    .post:hover { text-decoration: none; background: #fff; }
+    .post .meta { font-size: 12px; color: var(--accent); font-weight: 600; }
+    .post h3 { font-size: 20px; margin: 6px 0 8px; }
+    .post p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    .post .toc { font-size: 13px; color: var(--muted); }
+    .post .toc em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+    .chain {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px 20px; font-size: 14px; color: var(--muted);
+    }
+    .chain b { color: var(--ink); }
+    .chain .arrow { color: var(--accent); font-weight: 700; margin: 0 6px; }
 
     .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
@@ -120,6 +164,7 @@
         <a href="#intro">简介</a>
         <a href="#skills">技能</a>
         <a href="#projects">项目</a>
+        <a href="#blog">博客</a>
         <a href="#contact">联系</a>
       </nav>
     </div>
@@ -127,18 +172,25 @@
 
   <main>
     <div class="wrap hero" id="intro">
-      <span class="eyebrow">具身智能 · 算法层验证</span>
+      <span class="eyebrow">面向桌面操作的具身智能算法研究</span>
       <h1>让智能体学会想象未来，再用语言引导行动。</h1>
-      <p class="role">我是 wzh0310，聚焦世界模型与视觉-语言-动作（VLA）的算法研究工程师。</p>
+      <p class="role">机器人方向硕士，强化学习背景，专注具身智能算法项目的可复现验证。</p>
       <p class="intro">
-        技术方向是具身智能中的世界模型、策略学习与轻量化 VLA 微调：从 MuJoCo 离线轨迹学习环境动力学，
-        在隐空间训练想象策略；再以 OpenVLA 为底座完成 LoRA / QLoRA 适配、闭环评估与泛化验证。
-        所有项目聚焦算法与任务层，不涉及底层机器人控制或实机部署，且全部指标有机器可读结果与图表支撑。
+        我把硕士阶段的强化学习训练方法迁移到具身操作：以 MuJoCo `PushCube-v0` 为统一任务，
+        从专家轨迹与模仿学习出发，构建 RSSM 世界模型与想象策略，再以语言条件注入和 OpenVLA
+        轻量化微调回应「指令如何改变预测与行动」。项目覆盖算法与任务层，不涉及底层机器人控制或实机部署，
+        全部结论有机器可读结果与图表支撑。
       </p>
+      <div class="identity">
+        <span>机器人方向硕士</span>
+        <span>强化学习背景</span>
+        <span>具身智能算法项目</span>
+        <span>纯仿真 · 可复现 · 有量化</span>
+      </div>
       <div class="cta">
         <a class="btn primary" href="#projects">查看核心项目</a>
+        <a class="btn" href="#blog">读技术博客</a>
         <a class="btn" href="https://github.com/wzh0310" target="_blank" rel="noopener">GitHub 主页</a>
-        <a class="btn" href="#contact">联系我</a>
       </div>
       <div class="note">
         诚实口径：语言条件化机制对指令有可测响应，但当前预测质量未超过基线；世界模型零样本真实迁移成功率为 0%。
@@ -148,29 +200,32 @@
 
     <section id="skills">
       <div class="wrap">
-        <h2>核心技能栈</h2>
-        <p class="lead">覆盖「策略学习 → 世界模型 → 视觉-语言-动作」的完整算法链条，工程上以 PyTorch 与 MuJoCo 为主线。</p>
-        <div class="skill-group">
-          <h3>算法方向</h3>
-          <div class="chips">
-            <span class="chip"><b>强化学习</b> · PPO / 想象策略</span>
-            <span class="chip"><b>具身智能</b> · PushCube 操作</span>
-            <span class="chip"><b>模仿学习</b> · BC / ACT</span>
-            <span class="chip"><b>世界模型</b> · RSSM / DreamerV2</span>
-            <span class="chip"><b>VLA</b> · OpenVLA-7B 微调</span>
+        <h2>技能栈</h2>
+        <p class="lead">按「算法 → 框架 → 工具」三层组织，对应从数据、策略到世界模型与 VLA 的完整研究链条。</p>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <h3>算法方向<span class="kind">RESEARCH</span></h3>
+            <p class="skill-line"><b>强化学习</b> · PPO、想象策略、离线 RL（IQL）</p>
+            <p class="skill-line"><b>模仿学习</b> · ACT、BC、Decision Transformer</p>
+            <p class="skill-line"><b>世界模型</b> · RSSM、DreamerV2、开环想象与奖励头</p>
+            <p class="skill-line"><b>具身操作</b> · PushCube 桌面推物、泛化与消融</p>
+            <p class="skill-line"><b>VLA</b> · OpenVLA-7B、LoRA / QLoRA、指令跟随</p>
           </div>
-        </div>
-        <div class="skill-group">
-          <h3>方法与工具</h3>
-          <div class="chips">
-            <span class="chip">离线强化学习 IQL</span>
-            <span class="chip">Decision Transformer</span>
-            <span class="chip">LoRA / QLoRA · PEFT</span>
-            <span class="chip">PyTorch</span>
-            <span class="chip">MuJoCo · Gymnasium</span>
-            <span class="chip">LeRobot v0.7.0</span>
-            <span class="chip">EGL 离屏渲染</span>
-            <span class="chip">HDF5 / Parquet</span>
+          <div class="skill-card">
+            <h3>框架与库<span class="kind">FRAMEWORK</span></h3>
+            <p class="skill-line"><b>PyTorch</b> · 模型、训练循环、Dataset / DataLoader</p>
+            <p class="skill-line"><b>LeRobot v0.7.0</b> · ACT / BC 训练与 Parquet 数据集</p>
+            <p class="skill-line"><b>Stable-Baselines3</b> · 状态 / 视觉 PPO</p>
+            <p class="skill-line"><b>PEFT + bitsandbytes</b> · LoRA、4bit NF4 量化</p>
+            <p class="skill-line"><b>Gymnasium / Transformers / Datasets</b> · 环境与模型接口</p>
+          </div>
+          <div class="skill-card">
+            <h3>工程工具<span class="kind">TOOLING</span></h3>
+            <p class="skill-line"><b>MuJoCo + EGL</b> · 无显示器离屏渲染与稳定重置</p>
+            <p class="skill-line"><b>conda 环境隔离</b> · mujoco / lerobot / vla 三套依赖</p>
+            <p class="skill-line"><b>HDF5 / Parquet / NumPy</b> · 轨迹采集、标注与格式转换</p>
+            <p class="skill-line"><b>pytest / black / isort</b> · 单测与代码质量治理</p>
+            <p class="skill-line"><b>Matplotlib / GitHub Pages + Jekyll</b> · 图表与作品集发布</p>
           </div>
         </div>
       </div>
@@ -179,17 +234,27 @@
     <section id="projects">
       <div class="wrap">
         <h2>核心项目</h2>
-        <p class="lead">三个仓库构成完整链路：仿真环境提供数据 → 策略库提供基准 → 世界模型与 VLA 提供创新点。点击任意卡片直达对应仓库。</p>
-        <div class="grid">
+        <p class="lead">三个仓库构成闭环：仿真环境提供数据 → 策略库提供基准 → 世界模型与 VLA 提供创新点。点击任意卡片直达仓库。</p>
+        <div class="chain">
+          <b>技术链路</b>：<a href="https://github.com/wzh0310/mujoco-studio-lab" target="_blank" rel="noopener">mujoco-studio-lab</a>
+          <span class="arrow">→</span><a href="https://github.com/wzh0310/embodied-policy-zoo" target="_blank" rel="noopener">embodied-policy-zoo</a>
+          <span class="arrow">→</span><a href="https://github.com/wzh0310/vla-world-model-lab" target="_blank" rel="noopener">vla-world-model-lab</a>
+          <span class="arrow">→</span><b>本作品集</b>。四仓共用 PushCube 任务、224×224 观测、13 维状态与 &lt; 0.03 m 成功判据。
+        </div>
+        <div class="grid" style="margin-top:22px">
           <a class="card" href="https://github.com/wzh0310/vla-world-model-lab" target="_blank" rel="noopener">
-            <img class="cover" src="assets/covers/world_model_vla.png" alt="语言条件化世界模型指令切换关键帧">
+            <div class="cover-wrap">
+              <img class="cover" src="assets/covers/world_model_vla.png" alt="同一初始状态下四种指令的世界模型预测关键帧">
+              <span class="cover-badge">01 · 核心创新</span>
+              <span class="cover-cap">同一初始状态 · 四种指令 · 第 3 / 6 / 10 步预测</span>
+            </div>
             <div class="card-body">
-              <span class="card-tag">核心创新 · 01</span>
+              <span class="card-tag">世界模型 + 轻量化 VLA</span>
               <h3>具身世界模型实验室</h3>
-              <p class="desc">世界模型 + 轻量化 VLA 双主线：从 RSSM 动力学、想象策略到 OpenVLA 的 LoRA 微调全链路验证。</p>
+              <p class="desc">把「看得见」变成「想得到」：RSSM 隐空间想象、语言条件注入，再用 4bit OpenVLA 验证指令跟随与少样本适配。</p>
               <ul>
-                <li>语言条件化创新：指令差异度 <span class="metric">0 → 0.000136</span>，同集受控对比</li>
-                <li>20 步开环想象测试集 SSIM <span class="metric">0.7511</span>；RSSM <span class="metric">23.71 dB</span> vs MLP 17.61 dB</li>
+                <li>语言条件化：指令差异度 <span class="metric">0 → 0.000136</span>，同集受控对比</li>
+                <li>20 步开环想象 SSIM <span class="metric">0.7511</span>；RSSM <span class="metric">23.71 dB</span> vs MLP 17.61 dB</li>
                 <li>VLA 目标泛化 <span class="metric">0.20</span>（ACT 0.05）；5 条示教跨任务 <span class="metric">0.30 → 0.60</span></li>
               </ul>
               <span class="more">查看代码与完整文档 →</span>
@@ -197,14 +262,18 @@
           </a>
 
           <a class="card" href="https://github.com/wzh0310/mujoco-studio-lab" target="_blank" rel="noopener">
-            <img class="cover" src="assets/covers/mujoco_studio.png" alt="PushCube 仿真基座标准化评估与消融结果">
+            <div class="cover-wrap">
+              <img class="cover" src="assets/covers/mujoco_studio.png" alt="PushCube 仿真基座标准化评估与消融结果">
+              <span class="cover-badge">02 · 仿真基座</span>
+              <span class="cover-cap">14 组消融 · 闭环成功率与基线核心指标</span>
+            </div>
             <div class="card-body">
-              <span class="card-tag">仿真基座 · 02</span>
+              <span class="card-tag">环境与数据</span>
               <h3>MuJoCo 仿真工作台</h3>
-              <p class="desc">Panda 推立方体环境、EGL 离屏渲染、奖励设计与轨迹导出，为上层算法提供统一数据来源。</p>
+              <p class="desc">把一次性脚本变成可复现基座：Panda 推立方体环境、EGL 离屏渲染、专家轨迹导出与消融评估。</p>
               <ul>
                 <li>基线闭环成功率 <span class="metric">30.0%</span>（9/30，40 条数据 / 4000 步）</li>
-                <li>14 组消融对比；验证损失 <span class="metric">0.281 → 0.144</span>（step200→4000）</li>
+                <li>14 组消融；验证损失 <span class="metric">0.281 → 0.144</span>（step200→4000）</li>
                 <li>统一关键帧、观测与奖励口径，支持跨仓复现</li>
               </ul>
               <span class="more">查看代码与完整文档 →</span>
@@ -212,20 +281,37 @@
           </a>
 
           <a class="card" href="https://github.com/wzh0310/embodied-policy-zoo" target="_blank" rel="noopener">
-            <img class="cover" src="assets/covers/policy_zoo.png" alt="策略算法库同场景学习曲线对比">
+            <div class="cover-wrap">
+              <img class="cover" src="assets/covers/policy_zoo.png" alt="策略算法库同场景学习曲线对比">
+              <span class="cover-badge">03 · 算法基准</span>
+              <span class="cover-cap">同场景训练期评估成功率曲线（对数轴）</span>
+            </div>
             <div class="card-body">
-              <span class="card-tag">算法基准 · 03</span>
+              <span class="card-tag">策略学习与公平对比</span>
               <h3>具身策略算法库</h3>
-              <p class="desc">BC / ACT / PPO / IQL / DT 统一实现与评估，提供与视觉世界模型同场景对照的泛化基准。</p>
+              <p class="desc">同一任务、同一观测、同一判据下横比 ACT / BC / PPO / IQL / DT，区分「分布内精度」与「分布外韧性」。</p>
               <ul>
                 <li>统一实现 <span class="metric">5 类策略</span>，共享环境、观测与 <span class="metric">&lt; 0.03 m</span> 成功判据</li>
                 <li>同场景学习曲线覆盖 offline（IQL / DT / ACT）与 online（PPO）口径</li>
-                <li>为目标泛化与样本效率对比提供可核验基线</li>
+                <li>50 场景泛化：视觉 PPO <span class="metric">20%</span> &gt; ACT 16% &gt; 状态 PPO 10%</li>
               </ul>
               <span class="more">查看代码与完整文档 →</span>
             </div>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="wrap">
+        <h2>技术博客</h2>
+        <p class="lead">把踩过的坑、做过的对照实验与诚实边界写成可复用的方法笔记。</p>
+        <a class="post" href="blog/">
+          <span class="meta">方法论 · 四仓技术链路 · 完整长文</span>
+          <h3>从零搭建具身智能算法验证全流程：从仿真环境到世界模型</h3>
+          <p>为什么做这套工具链、四个仓库如何分工串联、环境搭建与模仿学习的真实踩坑、语言条件化世界模型的受控实验，以及仍未解决的边界。</p>
+          <div class="toc"><em>阅读路径</em>：背景 → 整体架构 → 环境踩坑 → 模仿学习要点 → 世界模型创新 → 总结与规划　｜　<a href="blog/从仿真环境到世界模型.md">Markdown 原文（便于转载）</a></div>
+        </a>
       </div>
     </section>
 

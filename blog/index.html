@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从仿真环境到世界模型：具身智能算法验证全流程的方法笔记，含环境踩坑、模仿学习要点与语言条件化世界模型受控实验。">
+  <title>从零搭建具身智能算法验证全流程 · wzh0310</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --line: #d8dee4;
+      --bg: #ffffff;
+      --soft: #f6f8fa;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --warm: #cf222e;
+      --shadow: 0 1px 3px rgba(31,35,40,.08), 0 8px 24px rgba(31,35,40,.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.78; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-weight: 700; font-size: 16px; color: var(--ink); }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .hero { padding: 46px 0 30px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block; font-size: 13px; color: var(--accent);
+      background: var(--accent-soft); padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(27px, 4.4vw, 38px); line-height: 1.3; margin: 0 0 12px; }
+    .hero .sub { color: var(--muted); font-size: 15px; margin: 0; }
+    article { padding: 30px 0 60px; }
+    article h2 {
+      font-size: 23px; margin: 44px 0 14px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    article h3 { font-size: 18px; margin: 32px 0 10px; }
+    article p { margin: 0 0 16px; }
+    article ul, article ol { padding-left: 22px; margin: 0 0 18px; }
+    article li { margin-bottom: 8px; }
+    article blockquote {
+      margin: 0 0 24px; padding: 14px 18px; background: var(--soft);
+      border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+      color: var(--muted); font-size: 14px;
+    }
+    article blockquote p { margin: 0 0 6px; }
+    article blockquote p:last-child { margin-bottom: 0; }
+    article code {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 5px;
+      padding: 1px 5px; font-size: 13px; color: var(--warm);
+    }
+    article pre {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto;
+    }
+    article pre code { background: none; border: none; padding: 0; color: var(--ink); }
+    .table-wrap { overflow-x: auto; margin: 0 0 22px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); font-weight: 600; }
+    tr:nth-child(even) td { background: #fbfcfd; }
+    hr { border: none; border-top: 1px solid var(--line); margin: 34px 0; }
+    .foot {
+      background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px 20px; margin-top: 36px; font-size: 14px; color: var(--muted);
+    }
+    .foot a { font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) { .nav-links { gap: 12px; } .nav-inner { height: auto; padding: 10px 0; flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <span class="brand">技术博客 · wzh0310</span>
+      <nav class="nav-links">
+        <a href="../index.html">← 返回主页</a>
+        <a href="../index.html#blog">博客列表</a>
+        <a href="https://github.com/wzh0310" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap hero">
+    <span class="eyebrow">方法论 · 四仓技术链路</span>
+    <h1>从零搭建具身智能算法验证全流程：从仿真环境到世界模型</h1>
+    <p class="sub">机器人方向硕士 / 强化学习背景 / 面向桌面操作的具身智能算法研究　·　Markdown 源文：<a href="从仿真环境到世界模型.md">从仿真环境到世界模型.md</a></p>
+  </div>
+  <main class="wrap">
+    <article>
+<blockquote><p>作者：wzh0310 ｜ 机器人方向硕士，强化学习背景 ｜ 面向桌面操作的具身智能算法研究</p>
+<p>任务载体：MuJoCo <code>PushCube-v0</code>（Franka Panda 把立方体推到红色目标圆盘）</p>
+<p>说明：本文所有数字来自容器内的真实实验与机器可读结果，口径不可比处已显式标注；没有把失败实验写成成功。</p>
+</blockquote>
+<hr>
+<h2>一、背景：为什么要做这套工具链</h2>
+<p>做具身智能算法时最容易遇到的不是「模型不会写」，而是<strong>验证闭环不成立</strong>：</p>
+<ul>
+<li>环境在每个项目里重搭一遍，观测、动作、成功判据各不相同，策略指标无法横比；</li>
+<li>数据格式各写各的，采集脚本与训练入口之间靠临时转换脚本衔接，换台机器就失效；</li>
+<li>世界模型、VLA 这类新方法只在单帧或单步上演示，缺少统一场景下的闭环评估；</li>
+<li>失败结果被过滤掉，最后只剩「看起来成功了」的截图，无法定位瓶颈。</li>
+</ul>
+<p>我的解决思路是：<strong>先固定一个足够小但完整的桌面操作任务，再把环境、数据、策略、世界模型与展示串成同一条可复现链路</strong>。任务选 PushCube：Panda 机械臂把方块推到 3 cm 半径的目标圆盘内。它足够简单，能在 CPU/GPU 上快速迭代；也足够真实，包含视觉观测、连续控制、接触不稳定和泛化问题。</p>
+<p>整套链路围绕三个原则：</p>
+<ol>
+<li><strong>同一口径</strong>：所有算法共用环境 ID、观测结构、动作空间与成功判据；</li>
+<li><strong>机器可读</strong>：指标由脚本从 JSON 生成，不手填表格；</li>
+<li><strong>诚实边界</strong>：负面结果与不可比口径写进文档，而不是被悄悄省略。</li>
+</ol>
+<hr>
+<h2>二、整体架构：四个仓库的定位与关联</h2>
+<p>四个仓库分别承担链路中的一段，最终在作品集汇总展示：</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>环节</th>
+<th>仓库</th>
+<th>负责什么</th>
+<th>代表性产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 环境与数据</td>
+<td><code>mujoco-studio-lab</code></td>
+<td>场景、Gym / LeRobot 环境、专家轨迹、消融评估</td>
+<td><code>PushCube-v0</code>、40 条 / 1524 帧数据集、14 组消融</td>
+</tr>
+<tr>
+<td>② 策略学习</td>
+<td><code>embodied-policy-zoo</code></td>
+<td>ACT / BC / PPO / IQL / DT 的统一训练与公平对比</td>
+<td>统一评估协议、学习曲线、泛化与样本效率报告</td>
+</tr>
+<tr>
+<td>③ 世界模型 / VLA</td>
+<td><code>vla-world-model-lab</code></td>
+<td>RSSM 动力学、想象策略、语言条件化、OpenVLA 微调</td>
+<td>20 步想象评估、受控语言实验、LoRA 与泛化结果</td>
+</tr>
+<tr>
+<td>④ 汇总展示</td>
+<td><code>embodied-portfolio</code></td>
+<td>主页、技术博客、速答卡、简历</td>
+<td>GitHub Pages 主页与本文</td>
+</tr>
+</tbody>
+</table></div>
+<p>链路顺序是：<strong>mujoco-studio-lab → embodied-policy-zoo → vla-world-model-lab → embodied-portfolio</strong>。</p>
+<p>为了消除「每个项目都要重新搭环境」的割裂感，四仓统一了以下口径：</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>约定项</th>
+<th>统一值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务与环境</td>
+<td><code>PushCube</code> 任务，<code>PushCube-v0</code> 环境 ID</td>
+</tr>
+<tr>
+<td>观测</td>
+<td><code>image</code> 224×224×3 + <code>state</code> 13 维</td>
+</tr>
+<tr>
+<td>动作</td>
+<td>末端笛卡尔增量 <code>[dx, dy, dz, gripper]</code>，单轴裁剪到 ±0.02 m</td>
+</tr>
+<tr>
+<td>成功判据</td>
+<td>立方体中心到目标中心距离 &lt; 0.03 m</td>
+</tr>
+<tr>
+<td>conda 环境</td>
+<td><code>mujoco</code>（渲染/环境）、<code>lerobot</code>（ACT/BC）、<code>vla</code>（世界模型/VLA）</td>
+</tr>
+<tr>
+<td>跨仓路径</td>
+<td>由 <code>STUDIO_LAB_ROOT</code> 推导兄弟仓位置，不写死绝对路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>策略仓提供了 <code>scripts/connect_studio_env.py</code>：指定上游仓库路径后自动注册环境并做一次真实 reset/step 冒烟，输出 <code>STUDIO_ENV_LINK.json</code>；世界模型仓的 <code>docs/跨仓数据集格式兼容说明.md</code> 则逐字段对齐了采集脚本与 LeRobot 数据格式。这两处把「仓库之间的接口」从口头约定变成了脚本与文档。</p>
+<hr>
+<h2>三、核心实践</h2>
+<h3>3.1 环境搭建：把「能跑」变成「每次都能跑」</h3>
+<p>环境层的坑往往最先出现、也最容易被误判成算法问题。真正踩过的几类：</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>问题</th>
+<th>现象</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUDA 与驱动不匹配</td>
+<td><code>torch 2.15+cu132</code> 下 <code>cuda.is_available()=False</code></td>
+<td>固定 <code>torch 2.6.0+cu124</code> / <code>torchvision 0.21.0+cu124</code>；训练速度从 0.1 step/s 提升到约 28 step/s</td>
+</tr>
+<tr>
+<td>无显示器渲染</td>
+<td>MuJoCo 直接报错，或观测退化为占位</td>
+<td>统一 <code>MUJOCO_GL=egl</code>、<code>PYOPENGL_PLATFORM=egl</code>、<code>EGL_PLATFORM=surfaceless</code></td>
+</tr>
+<tr>
+<td>占位图像未被发现</td>
+<td>VLA 零样本闭环「全零图像」仍跑出 0% 结果，看似模型失败</td>
+<td>在取图路径显式拦截：shape 不为 (224,224,3) 或全零直接报错，并用真实观测重跑基线</td>
+</tr>
+<tr>
+<td>MuJoCo 4.0 接触 API 变化</td>
+<td>穿模检测恒为 0</td>
+<td><code>MjContact</code> 已无 <code>body1/body2</code>，改用 <code>model.geom_bodyid[c.geom1]</code> 解析</td>
+</tr>
+<tr>
+<td>首帧错位</td>
+<td>注入初始偏移后首帧 image/state 仍是偏移前位置</td>
+<td>偏移后重新 <code>mj_forward</code> 并取 obs，同步 <code>_prev_dist</code></td>
+</tr>
+<tr>
+<td>bf16 与 rollout 冲突</td>
+<td><code>.numpy()</code> 抛 <code>BFloat16</code> 错误中断训练</td>
+<td>用 fp32 + TF32；YAML 里 <code>mixed_precision: "no"</code> 必须加引号</td>
+</tr>
+<tr>
+<td>动作二次反归一化</td>
+<td>评估时再次 <code>a*std+mean</code>，dy/dz 被压回均值，成功率直接归零</td>
+<td>只用 checkpoint 自带 postprocessor，它的输出已是 raw action</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中两个值得展开。</p>
+<p><strong>第一，离屏渲染和「假失败」。</strong> 早期 OpenVLA 零样本闭环得到 0% 成功率，排查后发现运行时没设 <code>MUJOCO_GL=egl</code>，环境返回的是 <code>shape=(1,)</code> 的全零占位图像——模型其实是在看空白图。修复方式不是调模型，而是在推理入口加断言：图像维度不对或全零就抛错。用真实图像重跑后，观测像素范围 33–255、均值 141.475；有效基线仍是 0/3，但这次的 0% 是可信的域差距结论，而不是管线 bug。</p>
+<p><strong>第二，穿模不是越修越好。</strong> 用正确的接触 API 实测，推动阶段确有 3–6 cm 的软约束穿透；但在 224×224 的 top_cam 观测里完全看不出来。试过硬化桌面接触 <code>solref=0.002</code>，穿模降到 2.6 cm，成功率却掉到 0/3；调硬 weld 反而升到 6.5 cm 并出现 <code>QACC NaN</code>。最终保留 <code>weld solref=0.01, push_z=0.86</code>，并在文档里写明这是穿透深度、任务成功率与数值稳定性三者的权衡，而非遗漏。</p>
+<p>最后用 <code>scripts/stress_test.py</code> 把环境层验收固化下来：10 回合 400 帧 0 崩溃 / 0 NaN / 0 黑帧；观测、动作与状态长度严格对齐；20 次随机 seed 重置最大偏差 2.2e-16（机器精度）。一份 PASS/FAIL 报告比「我跑过一次没问题」可靠得多。</p>
+<h3>3.2 模仿学习：ACT 的训练要点与评估协议</h3>
+<p>数据先做干净：从 120 条候选中按「成功优先、距离次之」筛出 <strong>40 条全部成功</strong>的演示，导出为 LeRobot v3 数据集 <strong>40 episodes / 1524 frames / fps 50</strong>，按 8:2 划分训练与验证。早期混入失败轨迹的版本被整体废弃——这类数据污染比模型结构更影响结论。</p>
+<p>训练配置：全量数据、<code>device=cuda</code>、4000 步（约 50 epoch）、batch 16、每 800 步存 checkpoint。验证损失从 step200 的 <strong>0.281</strong> 降到 step4000 的 <strong>0.144</strong>，后期趋平，没有明显过拟合。评估统一跑 3 组种子 × 10 回合 = 30 次，每次注入与训练同分布的随机起点，成功判据固定 &lt; 0.03 m。该基线成功率为 <strong>30.0%（9/30）</strong>，平均完成步数 36.8。低于目标线的原因写进了失败分析：评估起点与专家起点分布不同、ACT 开环 chunk 累积误差、单一顶视相机遮挡——而不是笼统归因为「模型不行」。</p>
+<p>ACT 调参中最反直觉的三点：</p>
+<ol>
+<li><strong>动作分块的价值在轨迹连贯性，不在单帧拟合。</strong> BC 的验证集动作 MSE 反而略低（3.24e-06 vs 3.71e-06），但 ACT 的末态位置误差低 55%（5.55 cm vs 12.25 cm）。分块规划抑制了逐帧重规划的抖动。</li>
+<li><strong>chunk 不是越大越好，也不是「8–16 最优」。</strong> 实测 chunk 4/8/16/20/30/40/50 的成功率分别是 13/13/23/30/40/60/60%，这个任务到 40 附近才突破。经验值必须让位于本任务实测。</li>
+<li><strong>小数据不要盲目加步数。</strong> chunk20 训到 24000 步时成功率从 36.7% 掉到 20%，而 loss 已降到 0.030；优先用预训练编码器与数据增强，而不是继续堆 step。</li>
+</ol>
+<p>有了统一协议之后，跨算法对比才有意义：</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>维度</th>
+<th>ACT（模仿学习）</th>
+<th>视觉 PPO（在线 RL）</th>
+<th>状态 PPO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收敛成功率</td>
+<td>60.0%（60 rollouts）</td>
+<td>43.7%（300 回合复核）</td>
+<td>3.0%（200 回合）</td>
+</tr>
+<tr>
+<td>成本口径</td>
+<td>约 4000 训练步 / 63 条专家演示</td>
+<td>约 200 万步在线交互</td>
+<td>122880 步在线交互</td>
+</tr>
+<tr>
+<td>50 场景泛化</td>
+<td>16.0%（8/50）</td>
+<td><strong>20.0%（10/50）</strong></td>
+<td>10.0%（5/50）</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者都没有达到 70% 的隐含目标线，所以「达到 70% 所需步数」没有有限值，表里记录的是峰值与对应成本。可以读出的结论是：<strong>IL 赢在分布内精度与样本效率，RL 赢在分布外韧性</strong>；绝对成功率都不高，主要瓶颈是动作粒度（±0.02 m）与成功半径（0.03 m）的匹配，而不是学习范式本身。另外，三组「最终成功率」来自不同协议，不宜直接横比小数点后的差异；泛化列才是严格可比的。</p>
+<h3>3.3 世界模型：从动力学预测到语言条件化</h3>
+<p>世界模型部分先解决「能不能预测未来」。底座是 RSSM，在离线轨迹上联合训练编码器、动力学、奖励头与价值头；独立测试集 15 条轨迹的 20 步开环想象（stoch=64）达到 SSIM <strong>0.7511</strong>、奖励 MAE 0.0242。同口径动力学消融（stoch=48）中，RSSM 的 20 步 PSNR 为 <strong>23.71 dB</strong>，纯前馈 MLP 只有 17.61 dB；移除 KL 后从第 1 步就崩塌，<code>free_bits</code> 从 1.0 调到 0.2 使单步 PSNR 从 <strong>23.38 升到 29.08 dB（+5.7 dB）</strong>。这些结果说明隐状态递推确实是长时程预测的关键，而不是 decoder 把图像「画得像」。</p>
+<p>在此之上做了想象策略：λ-return + PPO + 熵正则，探针任务回报从 <strong>-0.04 提升到 +0.85</strong>。但真实环境闭环成功率仍是 <strong>0%</strong>。这条负面结果很重要：它把「想象空间里变好」和「真实任务里能完成」明确区分开，也说明后续需要闭环修正与更精细的动作粒度，而不是继续堆想象步数。</p>
+<p><strong>创新点：把语言条件注入动力学预测层。</strong> 传统世界模型只吃「图像 + 动作」，同一初始状态与动作序列只能预测唯一未来；但具身任务里，不同指令本应导向不同目标。实现上做了三件事：</p>
+<ul>
+<li>用 <code>all-MiniLM-L6-v2</code> 离线生成 384 维指令 embedding，手动 mean pooling，不额外安装 <code>sentence-transformers</code>，以免破坏 OpenVLA 对 <code>transformers==4.40.1</code> 的硬锁定；</li>
+<li><code>LanguageProjector</code> 把 384 维投影到 32 维，在 RSSM 的 prior、posterior 与 GRU 输入末尾拼接；<code>lang_dim=0</code> 时与原检查点严格兼容；</li>
+<li>微调时冻结编码器与 decoder 转置卷积主干，只训练 RSSM 增维层、语言投影、奖励/价值头与解码适配层。</li>
+</ul>
+<p>为了回答「语言条件到底有没有用」，做了严格受控实验：同一批 100 条轨迹、同一随机种子、同一 epoch / batch / lr，两组只有语言开关不同。</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>指标（固定测试子集，16 条序列）</th>
+<th style="text-align:right">无语言条件</th>
+<th style="text-align:right">有语言条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证集重建 MSE（最优 checkpoint）</td>
+<td style="text-align:right"><strong>0.005685</strong></td>
+<td style="text-align:right">0.007738</td>
+</tr>
+<tr>
+<td>单步重建 SSIM</td>
+<td style="text-align:right"><strong>0.9395</strong></td>
+<td style="text-align:right">0.9181</td>
+</tr>
+<tr>
+<td>10 步预测 MSE（均值）</td>
+<td style="text-align:right"><strong>0.01266</strong></td>
+<td style="text-align:right">0.01612</td>
+</tr>
+<tr>
+<td>隐状态预测误差（均值）</td>
+<td style="text-align:right"><strong>0.01276</strong></td>
+<td style="text-align:right">0.03982</td>
+</tr>
+<tr>
+<td>指令差异度（left vs right）</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0.000136</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>结论必须如实写：<strong>机制成立，但质量未提升</strong>。条件组对指令产生了可测响应（差异度从 0 变为 0.000136），却在全部重建类指标上略逊基线。原因是当前数据的轨迹动作几乎相同，left/right/default/far 只是按轨迹编号构造的语义变体，条件分支没有机会学到有意义的「指令—动力学」映射。要验证真正的收益，需要不同指令对应不同动作分布的多任务数据。把这条负面结果写清楚，比宣称「语言条件提升预测」更有价值。</p>
+<h3>3.4 轻量化 VLA：显存、微调与泛化边界</h3>
+<p>世界模型解决「想象」，VLA 解决「听懂指令后行动」。OpenVLA-7B 用 4bit NF4 双量化 + bf16 compute 加载，视觉输入 fp16：单样本显存保留从 bf16 的 15.532 GB 降到 <strong>4.823 GB</strong>，代价是单步耗时从 0.2976 s 增加到 0.4351 s。动作映射固定为 <code>[dx,dy,dz,g] → [dx,dy,dz,0,0,0,g]</code>，统计量注册为项目专属 key，禁止沿用底座数据集的归一化参数。</p>
+<p>微调阶段最值得记录的是一个<strong>拟合—控制背离</strong>：在固定 192 步预算下，LoRA 秩从 4 增到 16，验证损失从 2.067 单调降到 1.963，但三组闭环成功率都是 0/15；只把 lr 调度从 linear 改为 constant（其余不变），rank=8 的成功率就从 0 跃升到 <strong>0.40</strong>。短预算下学习率过早退火，把策略锁在了「拟合好但控制差」的解上——验证损失不是闭环成功的可靠代理指标。</p>
+<p>泛化同样是非对称的：</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>维度</th>
+<th>VLA（int4 + LoRA）</th>
+<th>ACT</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未见中文指令</td>
+<td>0/30</td>
+<td>26/30</td>
+<td>ACT 无语言输入，实为固定场景重复，不可直接比</td>
+</tr>
+<tr>
+<td>新起点（±5 cm）</td>
+<td>3/20 (0.15)</td>
+<td>4/20 (0.20)</td>
+<td>可比</td>
+</tr>
+<tr>
+<td>新目标位置</td>
+<td><strong>4/20 (0.20)</strong></td>
+<td>1/20 (0.05)</td>
+<td>可比，VLA 更优</td>
+</tr>
+</tbody>
+</table></div>
+<p>少样本跨任务上，只用 5 条新示教续训，成功率从 0.30 提升到 <strong>0.60</strong>，「推到右边」从 0 提升到 0.80，而 ACT 同场景为 0/10；代价是「推到左边」从 0.60 降到 0.40，出现了轻微灾难性遗忘。这些边界（语种级 OOD、遗忘、口径不可比）都保留在报告里。</p>
+<hr>
+<h2>四、总结与后续规划</h2>
+<p>这套工具链真正沉淀下来的不是某个模型，而是三件可复用的能力：</p>
+<ol>
+<li><strong>可复现的环境与数据基座</strong>：EGL 离屏渲染、数据对齐校验、跨仓路径解析和一键接入脚本，让新实验不必从搭环境开始；</li>
+<li><strong>可横比的评估协议</strong>：同一任务、同一观测、同一判据、固定种子，指标由脚本生成，失败与不可比口径显式标注；</li>
+<li><strong>可迁移的方法结论</strong>：分块规划改善轨迹连贯性、短预算下 lr 调度比秩更关键、语言条件需要真实多任务数据才能体现价值、想象空间收益不等于真实任务成功。</li>
+</ol>
+<p>后续规划按优先级排序：</p>
+<ul>
+<li>构建<strong>真实多任务数据</strong>（不同指令对应不同动作分布），重跑语言条件化受控实验；</li>
+<li>对 VLA 加入中文指令语料，缓解语种级 OOD；few-shot 引入回放或正则以抑制遗忘；</li>
+<li>消融 lr 调度与更长训练预算，定位「拟合—控制背离」的临界点；</li>
+<li>用状态—视觉蒸馏或预训练视觉编码器缩小感知瓶颈，提升 ±0.02 m 动作粒度与 0.03 m 成功半径的匹配；</li>
+<li>把 PushCube 扩展到多物体、多阶段任务，检验表征与链路的迁移上限。</li>
+</ul>
+<hr>
+<h2>附：项目与复现入口</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>内容</th>
+<th>链接 / 入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环境与数据</td>
+<td><a href="https://github.com/wzh0310/mujoco-studio-lab">https://github.com/wzh0310/mujoco-studio-lab</a></td>
+</tr>
+<tr>
+<td>策略基准</td>
+<td><a href="https://github.com/wzh0310/embodied-policy-zoo">https://github.com/wzh0310/embodied-policy-zoo</a></td>
+</tr>
+<tr>
+<td>世界模型与 VLA</td>
+<td><a href="https://github.com/wzh0310/vla-world-model-lab">https://github.com/wzh0310/vla-world-model-lab</a></td>
+</tr>
+<tr>
+<td>作品集主页</td>
+<td><a href="https://github.com/wzh0310/embodied-portfolio">https://github.com/wzh0310/embodied-portfolio</a></td>
+</tr>
+<tr>
+<td>环境一键接入</td>
+<td><code>embodied-policy-zoo/scripts/connect_studio_env.py</code></td>
+</tr>
+<tr>
+<td>数据格式兼容说明</td>
+<td><code>vla-world-model-lab/docs/跨仓数据集格式兼容说明.md</code></td>
+</tr>
+<tr>
+<td>语言条件化受控实验</td>
+<td><code>vla-world-model-lab/docs/语言条件化世界模型受控微调与量化对比.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote><p>如果要把这篇文章转到知乎或 CSDN，可直接复制本 Markdown 源文（<code>blog/从仿真环境到世界模型.md</code>），文中的图片与指标均来自公开仓库内的 <code>results/</code> 与 <code>docs/</code>。</p>
+</blockquote>
+
+    </article>
+    <div class="foot">
+      <b>相关仓库</b>：
+      <a href="https://github.com/wzh0310/mujoco-studio-lab" target="_blank" rel="noopener">mujoco-studio-lab</a> ·
+      <a href="https://github.com/wzh0310/embodied-policy-zoo" target="_blank" rel="noopener">embodied-policy-zoo</a> ·
+      <a href="https://github.com/wzh0310/vla-world-model-lab" target="_blank" rel="noopener">vla-world-model-lab</a> ·
+      <a href="https://github.com/wzh0310/embodied-portfolio" target="_blank" rel="noopener">embodied-portfolio</a>
+      <br>本文所有数据来自容器内真实实验；不可比口径与负面结果均已保留。
+    </div>
+  </main>
+  <footer><div class="wrap">GitHub Pages + Jekyll（minimal-mistakes remote theme）· 算法层作品集，不涉及实机控制。</div></footer>
+</body>
+</html>
