@@ -2,6 +2,19 @@
 
 具身智能方向的作品集主页、技术博客、面试速答卡与简历。
 
+## 技术链路（四仓闭环）
+
+四仓围绕**同一主线：面向桌面操作的具身智能算法研究**。以 MuJoCo `PushCube-v0`（Panda 推立方体到红色目标圆盘）为统一任务载体，纯仿真算法验证，不涉及底层控制或实机部署。
+
+| 环节 | 仓库 | 职责 |
+|---|---|---|
+| ① 环境与数据 | [mujoco-studio-lab](https://github.com/wzh0310/mujoco-studio-lab) | 场景、Gym / LeRobot 环境、专家轨迹与 224×224 观测 |
+| ② 策略学习 | [embodied-policy-zoo](https://github.com/wzh0310/embodied-policy-zoo) | BC / ACT / PPO / IQL / DT 统一训练、评估与消融基准 |
+| ③ 世界模型 / VLA | [vla-world-model-lab](https://github.com/wzh0310/vla-world-model-lab) | RSSM 动力学、想象策略、语言条件化、OpenVLA LoRA 微调 |
+| ④ 汇总展示 | **本仓库 embodied-portfolio** | 主页 / 博客 / 速答卡 / 简历，汇总前三仓结果 |
+
+链路顺序：`mujoco-studio-lab` → `embodied-policy-zoo` → `vla-world-model-lab` → `embodied-portfolio`。统一术语：`PushCube` 任务、`PushCube-v0` 环境、观测 `image` 224×224×3 + `state` 13 维、动作 `[dx,dy,dz,gripper]`、成功判据 < 0.03 m、conda 环境 `mujoco` / `lerobot` / `vla`、兄弟仓路径由 `STUDIO_LAB_ROOT` 推导。
+
 ## 结构
 
 - `index.html` —— GitHub Pages 主页，项目入口与核心亮点
