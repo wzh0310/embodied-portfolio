@@ -1,0 +1,31 @@
+# GitHub Pages 站点配置
+# 主页 index.html 为自包含静态页（无 front matter，Jekyll 原样拷贝，保证渲染一致）；
+# minimal-mistakes 作为 remote_theme，为后续 blog/ 与 resume/ 的 Markdown 文章提供学术版式。
+title: 具身智能作品集 · wzh0310
+description: 世界模型、VLA 与策略学习的算法层验证
+author:
+  name: wzh0310
+  github: https://github.com/wzh0310
+url: https://wzh0310.github.io
+baseurl: /embodied-portfolio
+
+remote_theme: mmistakes/minimal-mistakes
+plugins:
+  - jekyll-remote-theme
+
+locale: zh-CN
+lang: zh-CN
+
+# 站点导航（供主题文章页使用；主页使用自包含 nav）
+header_pages:
+  - index.html
+
+exclude:
+  - configs/
+  - tests/
+  - demo.py
+  - requirements.txt
+  - requirements-dev.txt
+  - environment.yml
+  - pytest.ini
+  - LICENSE
